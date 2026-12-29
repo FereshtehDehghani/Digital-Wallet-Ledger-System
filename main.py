@@ -1,4 +1,4 @@
-import datetime
+from datetime import datetime
 
 class Transaction:
     def  __init__(self,amount,transaction_type,note=""):
@@ -29,7 +29,8 @@ class Wallet:
                  raise ValueError("Amount must be a positive value!!") 
              else:
                  self.__balance+=amount
-                 self.note=note 
+                 self.note=note
+                 self.__transactions.append(amount,"DEPOSIT",note) 
      def withdraw(self,amount, note=""):
                  if amount <= 0:
                      raise ValueError("Amount must be a positive value!!") 
@@ -37,7 +38,8 @@ class Wallet:
                       raise ValueError("Insufficient funds!") 
                  else:
                      self.__balance+=amount
-                     self.note=note 
+                     self.note=note
+                     self.__transactions.append(amount,"WITHDRAW",note) 
      def transfer_to(self,target_wallet, amount, note=""):
              
              if not isinstance(target_wallet,Wallet): 
@@ -47,6 +49,7 @@ class Wallet:
                  target_wallet.deposit(amount)
                  self.note=note
                  target_wallet.note=note
+                 self.__transactions.append(amount,"TRANSFER",note) 
                  
      def get_statement(self):
                  print(f"{self.owner_name} with ${self.__balance}")    
